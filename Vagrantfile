@@ -143,7 +143,9 @@ Vagrant.configure(2) do |config|
     # config.vm.synced_folder "#{ENV['PWD']}", "/vagrant", disabled: false, type: "sshfs"
     # Optional: Uncomment line above and comment out the line below if you have
     # the vagrant sshfs plugin and would like to mount the directory using sshfs.
-    config.vm.synced_folder ".", "/vagrant", type: "rsync"
+    # env is created inside the VM. Without the exclude, rsync --delete wipes
+    # it on every "vagrant up" or "vagrant reload" and the service can't start.
+    config.vm.synced_folder ".", "/vagrant", type: "rsync", rsync__exclude: ["env/"]
 
     config.vm.network 'private_network', ip: "192.168.123.123"
 
